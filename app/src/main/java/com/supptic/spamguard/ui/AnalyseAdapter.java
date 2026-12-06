@@ -41,7 +41,7 @@ public class AnalyseAdapter extends ListAdapter<Analyse, AnalyseAdapter.AnalyseV
     }
 
     static class AnalyseViewHolder extends RecyclerView.ViewHolder {
-        private static final SimpleDateFormat HEURE = new SimpleDateFormat("HH:mm", Locale.FRANCE);
+        private static final SimpleDateFormat HEURE = new SimpleDateFormat("HH:mm", Locale.US);
 
         private final ImageView ivIcone;
         private final TextView tvTexte, tvVerdict, tvHeure, tvPourcentage;
@@ -68,7 +68,7 @@ public class AnalyseAdapter extends ListAdapter<Analyse, AnalyseAdapter.AnalyseV
             tvTexte.setText(a.getTexte());
             tvVerdict.setText(spam ? R.string.verdict_spam : R.string.verdict_fiable);
             tvVerdict.setTextColor(couleur);
-            tvHeure.setText("· " + HEURE.format(new Date(a.getHorodatage())));
+            tvHeure.setText(String.format("· %s", HEURE.format(new Date(a.getHorodatage()))));
             tvPourcentage.setText(itemView.getContext()
                     .getString(R.string.pourcentage_format, a.getReponse().getConfiance()));
             tvPourcentage.setTextColor(couleur);

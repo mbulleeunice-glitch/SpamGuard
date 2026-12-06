@@ -35,8 +35,7 @@ public class AnalyseRepository {
     public void analyser(String texte, Rappel<ReponseAnalyse> rappel) {
         executer(api.analyser(new RequeteAnalyse(texte)), resultat -> {
             if (resultat.etat == Resultat.Etat.SUCCES) {
-                // Nouvelle liste (la plus récente en premier) pour que DiffUtil voie le changement
-                List<Analyse> liste = new ArrayList<>(historique.getValue());
+                List<Analyse> liste = new ArrayList<>(historique.getValue() != null ? historique.getValue() : new ArrayList<>());
                 liste.add(0, new Analyse(texte, resultat.donnees));
                 historique.setValue(liste);
             }
@@ -66,7 +65,7 @@ public class AnalyseRepository {
             @Override
             public void onFailure(@NonNull Call<T> call, @NonNull Throwable t) {
                 rappel.surResultat(Resultat.erreur(
-                        "Serveur injoignable. Vérifiez que l'API (uvicorn) est démarrée."));
+                        "Server unreachable. Check that the API (uvicorn) is started."));
             }
         });
     }
@@ -76,7 +75,7 @@ public class AnalyseRepository {
             String corps = response.errorBody() != null ? response.errorBody().string() : "";
             return JsonParser.parseString(corps).getAsJsonObject().get("message").getAsString();
         } catch (Exception e) {
-            return "Erreur " + response.code();
+            return "Error " + response.code();
         }
     }
 }

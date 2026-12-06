@@ -23,7 +23,7 @@
             android:textColor="@color/primary"
             android:textSize="28sp"
             android:textStyle="bold"
-            tools:text="97,8 %" />
+            tools:text="97.8 %" />
 
         <TextView
             android:id="@+id/tvLibelle"
@@ -33,7 +33,7 @@
             android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:textStyle="bold"
-            tools:text="Exactitude" />
+            tools:text="Accuracy" />
 
         <TextView
             android:id="@+id/tvAide"
@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:textColor="@color/text_secondary"
             android:textSize="12sp"
-            tools:text="Messages bien classés" />
+            tools:text="Correctly classified messages" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/barre"

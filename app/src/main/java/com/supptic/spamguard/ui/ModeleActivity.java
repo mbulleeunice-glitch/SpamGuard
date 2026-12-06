@@ -68,12 +68,12 @@ public class ModeleActivity extends AppCompatActivity {
                 .setText(getString(R.string.nb_test_format, m.getNbTest()));
     }
 
-    /** Remplit une tuile incluse : 0.9781 -> "97,8 %" + jauge à 98. */
+    /** Fills an included tile: 0.9781 -> "97.8 %" + progress gauge at 98. */
     private void remplirTuile(int idTuile, int libelle, int aide, double valeur) {
         View tuile = findViewById(idTuile);
         if (tuile == null) return;
         ((TextView) tuile.findViewById(R.id.tvValeur))
-                .setText(String.format(Locale.FRANCE, "%.1f %%", valeur * 100));
+                .setText(String.format(Locale.US, "%.1f %%", valeur * 100));
         ((TextView) tuile.findViewById(R.id.tvLibelle)).setText(libelle);
         ((TextView) tuile.findViewById(R.id.tvAide)).setText(aide);
         ((LinearProgressIndicator) tuile.findViewById(R.id.barre))

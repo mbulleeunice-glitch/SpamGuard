@@ -37,7 +37,7 @@
             android:orientation="vertical"
             android:paddingBottom="24dp">
 
-            <!-- ===== En-tête ===== -->
+            <!-- ===== Header ===== -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -76,7 +76,7 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- ===== Carte de saisie (chevauche l'en-tête) ===== -->
+            <!-- ===== Input Card ===== -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.SpamGuard.Card"
                 android:layout_width="match_parent"
@@ -116,7 +116,7 @@
                             android:minLines="4" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Coller + exemples -->
+                    <!-- Paste + examples -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -167,7 +167,7 @@
                         </HorizontalScrollView>
                     </LinearLayout>
 
-                    <!-- Bouton Analyser + barre de chargement -->
+                    <!-- Analyze button + progress bar -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAnalyser"
                         style="@style/Widget.SpamGuard.Button"
@@ -191,7 +191,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ===== Carte résultat ===== -->
+            <!-- ===== Result Card ===== -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardResultat"
                 style="@style/Widget.SpamGuard.Card"
@@ -243,7 +243,7 @@
                                 android:textColor="@color/danger"
                                 android:textSize="22sp"
                                 android:textStyle="bold"
-                                tools:text="Arnaque probable" />
+                                tools:text="Likely Scam" />
 
                             <TextView
                                 android:id="@+id/tvConfiance"
@@ -252,11 +252,11 @@
                                 android:layout_marginTop="2dp"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="14sp"
-                                tools:text="Confiance du modèle : 97 %" />
+                                tools:text="Model confidence: 97 %" />
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Jauge de confiance -->
+                    <!-- Confidence Gauge -->
                     <com.google.android.material.progressindicator.LinearProgressIndicator
                         android:id="@+id/barreConfiance"
                         android:layout_width="match_parent"
@@ -281,7 +281,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Note sur le modèle -->
+            <!-- Model Note -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

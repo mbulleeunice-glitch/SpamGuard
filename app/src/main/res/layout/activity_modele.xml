@@ -38,7 +38,7 @@
             android:orientation="vertical"
             android:padding="10dp">
 
-            <!-- ===== En-tête : algorithme ===== -->
+            <!-- ===== Header: Algorithm ===== -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -78,7 +78,7 @@
                             android:textColor="@color/on_primary"
                             android:textSize="20sp"
                             android:textStyle="bold"
-                            tools:text="Régression logistique" />
+                            tools:text="Logistic Regression" />
 
                         <TextView
                             android:id="@+id/tvDate"
@@ -92,12 +92,12 @@
                             android:textSize="13sp"
                             app:drawableStartCompat="@drawable/ic_calendar"
                             app:drawableTint="@color/on_primary"
-                            tools:text="Entraîné le 2026-11-12 10:30" />
+                            tools:text="Trained on 2026-11-12 10:30" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ===== Grille de métriques ===== -->
+            <!-- ===== Metrics Grid ===== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -110,6 +110,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <include
@@ -130,6 +131,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <include
@@ -147,7 +149,7 @@
                     android:layout_weight="1" />
             </LinearLayout>
 
-            <!-- ===== Données ===== -->
+            <!-- ===== Data Info ===== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -181,7 +183,7 @@
                         android:textSize="15sp"
                         app:drawableStartCompat="@drawable/ic_dataset"
                         app:drawableTint="@color/primary"
-                        tools:text="4459 messages d’entraînement" />
+                        tools:text="4459 training messages" />
 
                     <TextView
                         android:id="@+id/tvNbTest"
@@ -194,7 +196,7 @@
                         android:textSize="15sp"
                         app:drawableStartCompat="@drawable/ic_check_circle"
                         app:drawableTint="@color/primary"
-                        tools:text="1115 messages de test" />
+                        tools:text="1115 test messages" />
 
                     <com.google.android.material.divider.MaterialDivider
                         android:layout_width="match_parent"
@@ -214,7 +216,7 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Chargement -->
+    <!-- Progress -->
     <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/progress"
         android:layout_width="wrap_content"
@@ -223,7 +225,7 @@
         android:indeterminate="true"
         app:indicatorColor="@color/primary" />
 
-    <!-- Erreur -->
+    <!-- Error -->
     <LinearLayout
         android:id="@+id/layoutErreur"
         android:layout_width="match_parent"
@@ -240,7 +242,7 @@
             android:gravity="center"
             android:textColor="@color/text_secondary"
             android:textSize="15sp"
-            tools:text="Serveur injoignable." />
+            tools:text="Server unreachable." />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnReessayer"
