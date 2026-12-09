@@ -23,6 +23,20 @@
     <string name="texte_exemple_arnaque">WINNER!! As a valued network customer you have been selected to receive a 900 prize reward! To claim call 09061701461. Claim code KL341.</string>
     <string name="texte_exemple_normal">Hey, are we still meeting at the library at 5pm? Let me know if you’re running late.</string>
 
+    <!-- Server Status Chip (Partie C) -->
+    <string name="serveur_verification">Checking…</string>
+    <string name="serveur_en_ligne">Server Online</string>
+    <string name="serveur_hors_ligne">Server Offline</string>
+
+    <!-- Response Time Bonus -->
+    <string name="temps_reponse_format">Response in %d ms</string>
+
+    <!-- Server Switcher Bonus -->
+    <string name="menu_changer_serveur">Switch Server API</string>
+    <string name="titre_dialog_serveur">Select Server URL</string>
+    <string name="option_serveur_heberge">Hosted Server (https://spamguard.sikapal.org)</string>
+    <string name="option_serveur_local">Local PC (http://192.168.93.37:8000)</string>
+
     <!-- Menu -->
     <string name="menu_historique">History</string>
     <string name="menu_modele">About Model</string>

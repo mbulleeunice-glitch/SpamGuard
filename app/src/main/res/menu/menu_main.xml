@@ -16,4 +16,10 @@
         app:iconTint="@color/on_primary"
         app:showAsAction="always" />
 
+    <item
+        android:id="@+id/action_changer_serveur"
+        android:icon="@drawable/ic_search"
+        android:title="@string/menu_changer_serveur"
+        app:showAsAction="never" />
+
 </menu>

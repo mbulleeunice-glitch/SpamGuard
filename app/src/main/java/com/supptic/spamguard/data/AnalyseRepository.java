@@ -1,11 +1,14 @@
 package com.supptic.spamguard.data;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.google.gson.JsonParser;
 import com.supptic.spamguard.model.Analyse;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.model.InfosModele;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.model.RequeteAnalyse;
@@ -31,6 +34,10 @@ public class AnalyseRepository {
     }
 
     public LiveData<List<Analyse>> getHistorique() { return historique; }
+
+    public void verifierServeur(Rappel<EtatServeur> rappel) {
+        executer(api.getSante(), rappel);
+    }
 
     public void analyser(String texte, Rappel<ReponseAnalyse> rappel) {
         executer(api.analyser(new RequeteAnalyse(texte)), resultat -> {
@@ -64,8 +71,9 @@ public class AnalyseRepository {
 
             @Override
             public void onFailure(@NonNull Call<T> call, @NonNull Throwable t) {
-                rappel.surResultat(Resultat.erreur(
-                        "Server unreachable. Check that the API (uvicorn) is started."));
+                String msgErreur = t.getClass().getSimpleName() + ": " + t.getMessage();
+                Log.e("SpamGuard", "Network failure: " + msgErreur, t);
+                rappel.surResultat(Resultat.erreur(msgErreur));
             }
         });
     }
@@ -75,7 +83,7 @@ public class AnalyseRepository {
             String corps = response.errorBody() != null ? response.errorBody().string() : "";
             return JsonParser.parseString(corps).getAsJsonObject().get("message").getAsString();
         } catch (Exception e) {
-            return "Error " + response.code();
+            return "HTTP Error " + response.code();
         }
     }
 }

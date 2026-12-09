@@ -10,6 +10,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.ImageViewCompat;
@@ -19,11 +20,13 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.chip.Chip;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
 import com.supptic.spamguard.R;
 import com.supptic.spamguard.model.ReponseAnalyse;
+import com.supptic.spamguard.network.RetrofitClient;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
 public class MainActivity extends AppCompatActivity {
@@ -33,6 +36,10 @@ public class MainActivity extends AppCompatActivity {
     private MaterialButton btnAnalyser;
     private LinearProgressIndicator progress;
     private MaterialCardView cardResultat;
+    private Chip chipServeur;
+    private TextView tvTempsReponse;
+
+    private long debutAnalyseMs = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,8 +50,10 @@ public class MainActivity extends AppCompatActivity {
         btnAnalyser = findViewById(R.id.btnAnalyser);
         progress = findViewById(R.id.progress);
         cardResultat = findViewById(R.id.cardResultat);
+        chipServeur = findViewById(R.id.chipServeur);
+        tvTempsReponse = findViewById(R.id.tvTempsReponse);
 
-        // Menu de la barre (Historique + À propos du modèle, fusionné comme à l'étape 6.5)
+        // Menu Toolbar
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
@@ -54,14 +63,17 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.action_modele) {
                 startActivity(new Intent(this, ModeleActivity.class));
                 return true;
+            } else if (id == R.id.action_changer_serveur) {
+                afficherDialogChangerServeur();
+                return true;
             }
             return false;
         });
 
-        // Bouton Coller
+        // Paste button
         findViewById(R.id.btnColler).setOnClickListener(v -> collerDepuisPressePapiers());
 
-        // Exemples
+        // Chips examples
         findViewById(R.id.chipArnaque).setOnClickListener(v -> {
             if (tilMessage.getEditText() != null) {
                 tilMessage.getEditText().setText(R.string.texte_exemple_arnaque);
@@ -73,8 +85,35 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // Chip Server Check Click
+        chipServeur.setOnClickListener(v -> viewModel.verifierServeur());
+
         // ViewModel
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
+
+        // Observer Server Status (Partie C)
+        viewModel.getEtatServeur().observe(this, resultat -> {
+            switch (resultat.etat) {
+                case CHARGEMENT:
+                    chipServeur.setText(R.string.serveur_verification);
+                    chipServeur.setChipBackgroundColor(ColorStateList.valueOf(
+                            ContextCompat.getColor(this, R.color.on_primary_20)));
+                    break;
+                case SUCCES:
+                    boolean ok = resultat.donnees != null && resultat.donnees.isOk();
+                    chipServeur.setText(ok ? R.string.serveur_en_ligne : R.string.serveur_hors_ligne);
+                    chipServeur.setChipBackgroundColor(ColorStateList.valueOf(
+                            ContextCompat.getColor(this, ok ? R.color.safe : R.color.danger)));
+                    break;
+                case ERREUR:
+                    chipServeur.setText(R.string.serveur_hors_ligne);
+                    chipServeur.setChipBackgroundColor(ColorStateList.valueOf(
+                            ContextCompat.getColor(this, R.color.danger)));
+                    break;
+            }
+        });
+
+        // Observer Analysis
         viewModel.getAnalyse().observe(this, resultat -> {
             switch (resultat.etat) {
                 case CHARGEMENT:
@@ -82,13 +121,15 @@ public class MainActivity extends AppCompatActivity {
                     btnAnalyser.setEnabled(false);
                     break;
                 case SUCCES:
+                    long dureeMs = System.currentTimeMillis() - debutAnalyseMs;
                     progress.setVisibility(View.GONE);
                     btnAnalyser.setEnabled(true);
-                    afficherResultat(resultat.donnees);
+                    afficherResultat(resultat.donnees, dureeMs);
                     break;
                 case ERREUR:
                     progress.setVisibility(View.GONE);
                     btnAnalyser.setEnabled(true);
+                    tvTempsReponse.setVisibility(View.GONE);
                     Snackbar.make(findViewById(R.id.racine), resultat.message, Snackbar.LENGTH_LONG)
                             .setAction(R.string.reessayer, v -> lancerAnalyse())
                             .show();
@@ -97,6 +138,14 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btnAnalyser.setOnClickListener(v -> lancerAnalyse());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (viewModel != null) {
+            viewModel.verifierServeur();
+        }
     }
 
     private void lancerAnalyse() {
@@ -108,27 +157,25 @@ public class MainActivity extends AppCompatActivity {
         }
         tilMessage.setError(null);
         cacherClavier();
+        debutAnalyseMs = System.currentTimeMillis();
         viewModel.analyser(texte);
     }
 
-    private void afficherResultat(ReponseAnalyse r) {
+    private void afficherResultat(ReponseAnalyse r, long dureeMs) {
         if (r == null) return;
         boolean spam = r.isSpam();
         int couleur = ContextCompat.getColor(this, spam ? R.color.danger : R.color.safe);
         int fond = ContextCompat.getColor(this, spam ? R.color.danger_container : R.color.safe_container);
 
-        // Couleurs de la carte
         cardResultat.setCardBackgroundColor(fond);
         cardResultat.setStrokeColor(couleur);
 
-        // Icône
         ImageView ivVerdict = findViewById(R.id.ivVerdict);
         ivVerdict.setImageResource(spam ? R.drawable.ic_dangerous : R.drawable.ic_check_circle);
         ivVerdict.setBackgroundTintList(ColorStateList.valueOf(couleur));
         ImageViewCompat.setImageTintList(ivVerdict,
                 ColorStateList.valueOf(ContextCompat.getColor(this, R.color.on_primary)));
 
-        // Textes
         TextView tvVerdict = findViewById(R.id.tvVerdict);
         tvVerdict.setText(spam ? R.string.verdict_spam : R.string.verdict_fiable);
         tvVerdict.setTextColor(couleur);
@@ -137,13 +184,19 @@ public class MainActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tvConseil))
                 .setText(spam ? R.string.conseil_spam : R.string.conseil_fiable);
 
-        // Jauge animée
         LinearProgressIndicator barre = findViewById(R.id.barreConfiance);
         barre.setIndicatorColor(couleur);
         barre.setProgressCompat(0, false);
         barre.setProgressCompat(r.getConfiance(), true);
 
-        // Apparition : fondu + glissement, puis défilement jusqu'à la carte
+        // Bonus 1: Response time display
+        if (dureeMs > 0) {
+            tvTempsReponse.setText(getString(R.string.temps_reponse_format, dureeMs));
+            tvTempsReponse.setVisibility(View.VISIBLE);
+        } else {
+            tvTempsReponse.setVisibility(View.GONE);
+        }
+
         cardResultat.setVisibility(View.VISIBLE);
         cardResultat.setAlpha(0f);
         cardResultat.setTranslationY(48f);
@@ -171,5 +224,26 @@ public class MainActivity extends AppCompatActivity {
         if (imm != null && getCurrentFocus() != null) {
             imm.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0);
         }
+    }
+
+    // Bonus 2: Server API Switcher Dialog
+    private void afficherDialogChangerServeur() {
+        String[] options = {
+                getString(R.string.option_serveur_heberge),
+                getString(R.string.option_serveur_local)
+        };
+        String currentUrl = RetrofitClient.getSavedBaseUrl(this);
+        int selectionIndex = currentUrl.contains("192.168") ? 1 : 0;
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.titre_dialog_serveur)
+                .setSingleChoiceItems(options, selectionIndex, (dialog, which) -> {
+                    String selectedUrl = which == 1 ? RetrofitClient.LOCAL_URL : RetrofitClient.HOSTED_URL;
+                    RetrofitClient.setSavedBaseUrl(this, selectedUrl);
+                    viewModel.verifierServeur();
+                    dialog.dismiss();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 }
