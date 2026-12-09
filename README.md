@@ -1,3 +1,4 @@
+ HEAD
  feature/api
 
 
@@ -78,3 +79,43 @@ The SMS Spam Collection v.1 is provided for free and with no limitations excepti
 2. No Warranty/Use At Your Risk. THE CORPUS IS MADE AT NO CHARGE. ACCORDINGLY, THE CORPUS IS PROVIDED `AS IS,' WITHOUT WARRANTY OF ANY KIND, INCLUDING WITHOUT LIMITATION THE WARRANTIES THAT THEY ARE MERCHANTABLE, FIT FOR A PARTICULAR PURPOSE OR NON-INFRINGING. YOU ARE SOLELY RESPONSIBLE FOR YOUR USE, DISTRIBUTION, MODIFICATION, REPRODUCTION AND PUBLICATION OF THE CORPUS AND ANY DERIVATIVE WORKS THEREOF BY YOU AND ANY OF YOUR SUBLICENSEES (COLLECTIVELY, `YOUR CORPUS USE'). THE ENTIRE RISK AS TO YOUR CORPUS USE IS BORNE BY YOU. YOU AGREE TO INDEMNIFY AND HOLD THE COPYRIGHT HOLDERS, AND THEIR AFFILIATES HARMLESS FROM ANY CLAIMS ARISING FROM OR RELATING TO YOUR CORPUS USE.
 
 3. Limitation of Liability. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR THEIR AFFILIATES, OR THE CORPUS CONTRIBUTING EDITORS, BE LIABLE FOR ANY INDIRECT, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES, INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOSS OF GOODWILL OR ANY AND ALL OTHER COMMERCIAL DAMAGES OR LOSSES, EVEN IF ADVISED OF THE POSSIBILITY THEREOF, AND REGARDLESS OF WHETHER ANY CLAIM IS BASED UPON ANY CONTRACT, TORT OR OTHER LEGAL OR EQUITABLE THEORY, RELATING OR ARISING FROM THE CORPUS, YOUR CORPUS USE OR THIS LICENSE AGREEMENT.
+# SpamGuard
+
+Détection de SMS frauduleux : modèle scikit-learn + API FastAPI + app Android (TP Sup'Ptic, Licence 3).
+
+## 1. Entraîner le modèle
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+python ml/train.py
+```
+
+## 2. Lancer l'API
+```bash
+cd api
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+# Documentation : http://localhost:8000/docs
+```
+
+## 3. Lancer l'app
+Ouvrir l'application dans Android Studio, démarrer un émulateur, Run.
+
+## Résultats obtenus (jeu de test)
+| Modèle | Exactitude | Précision spam | Rappel spam | F1 spam |
+|---|---|---|---|---|
+| Naive Bayes | 97.4 % | 98.1 % | 92.5 % | 95.2 % |
+| Régression logistique | 97.8 % | 98.5 % | 93.2 % | 95.8 % |
+
+## Captures
+| Analyse (arnaque) | Analyse (fiable) | Historique | Modèle |
+|---|---|---|---|
+| ![](captures/spam.png) | ![](captures/fiable.png) | ![](captures/historique.png) | ![](captures/modele.png) |
+
+## Données
+Almeida, T. & Hidalgo, J. (2011). SMS Spam Collection [Dataset]. UCI Machine Learning Repository.  
+https://doi.org/10.24432/C5CC84 - licence CC BY 4.0
+
+## Auteurs
+- Étudiant A (Sup'Ptic - L3)
+- Étudiant B (Sup'Ptic - L3)
+ origin/feature/boris

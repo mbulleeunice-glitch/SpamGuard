@@ -1,4 +1,4 @@
-"""Entraîne le détecteur de SMS spam et sauvegarde le meilleur modèle."""
+"""Trains the SMS spam detector and saves the best model."""
 import csv
 import json
 from datetime import datetime
@@ -18,24 +18,24 @@ DOSSIER = Path(__file__).resolve().parent
 FICHIER_DATA = DOSSIER / "data" / "SMSSpamCollection"
 DOSSIER_MODELE = DOSSIER / "modele"
 
-# 1. Charger et explorer
+# 1. Load and explore dataset
 df = pd.read_csv(FICHIER_DATA, sep="\t", header=None, names=["label", "texte"],
                  quoting=csv.QUOTE_NONE, encoding="utf-8")
-print(f"{len(df)} messages chargés")
+print(f"{len(df)} messages loaded")
 print(df["label"].value_counts(normalize=True).round(3))
 print(df.sample(5, random_state=1).to_string())
 
-# 2. Séparer entraînement (80 %) / test (20 %)
+# 2. Train/Test Split (80% / 20%)
 X_train, X_test, y_train, y_test = train_test_split(
     df["texte"], df["label"], test_size=0.2, random_state=42, stratify=df["label"])
 
-# 3. Deux modèles candidats
+# 3. Candidate Models
 candidats = {
     "Naive Bayes": Pipeline([
         ("tfidf", TfidfVectorizer(lowercase=True, ngram_range=(1, 2), min_df=2)),
         ("clf", MultinomialNB(alpha=0.1)),
     ]),
-    "Régression logistique": Pipeline([
+    "Logistic Regression": Pipeline([
         ("tfidf", TfidfVectorizer(lowercase=True, ngram_range=(1, 2), min_df=2)),
         ("clf", LogisticRegression(max_iter=1000, class_weight="balanced")),
     ]),
@@ -48,15 +48,15 @@ for nom, modele in candidats.items():
     resultats[nom] = (modele, y_pred, f1_score(y_test, y_pred, pos_label="spam"))
     print(f"\n===== {nom} =====")
     print(classification_report(y_test, y_pred, digits=3))
-    print("Matrice de confusion (lignes = réalité, colonnes = prédiction) [ham, spam] :")
+    print("Confusion Matrix (rows = actual, cols = predicted) [ham, spam]:")
     print(confusion_matrix(y_test, y_pred, labels=["ham", "spam"]))
 
-# 4. Garder le meilleur F1 sur la classe spam
+# 4. Select model with highest F1 score on spam class
 meilleur_nom = max(resultats, key=lambda n: resultats[n][2])
 meilleur, y_pred, _ = resultats[meilleur_nom]
-print(f"\n>>> Modèle retenu : {meilleur_nom}")
+print(f"\n>>> Selected model: {meilleur_nom}")
 
-# 5. Sauvegarder le modèle et ses métriques
+# 5. Save model and metrics
 DOSSIER_MODELE.mkdir(exist_ok=True)
 joblib.dump(meilleur, DOSSIER_MODELE / "spam_model.joblib")
 
@@ -74,7 +74,7 @@ metriques = {
     json.dumps(metriques, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(metriques, ensure_ascii=False, indent=2))
 
-# 6. Essai sur des messages jamais vus
+# 6. Test on unseen sample messages
 index_spam = list(meilleur.classes_).index("spam")
 exemples = [
     "WINNER!! You have won a 1000 cash prize. Call 09061701461 now to claim.",

@@ -1,3 +1,53 @@
 <resources>
     <string name="app_name">SpamGuard</string>
+
+    <!-- Analysis -->
+    <string name="accueil_titre">Is this SMS a scam?</string>
+    <string name="accueil_sous_titre">Paste the message: our model analyzes it in a second.</string>
+    <string name="hint_message">Message to analyze</string>
+    <string name="coller">Paste</string>
+    <string name="essayer_exemple">Try an example</string>
+    <string name="exemple_arnaque">Scam</string>
+    <string name="exemple_normal">Normal message</string>
+    <string name="analyser">Analyze message</string>
+    <string name="erreur_vide">Enter or paste a message</string>
+    <string name="presse_papiers_vide">Clipboard is empty</string>
+    <string name="reessayer">Retry</string>
+    <string name="verdict_spam">Likely Scam</string>
+    <string name="verdict_fiable">Safe Message</string>
+    <string name="confiance_format">Model confidence: %d %%</string>
+    <string name="conseil_spam">Do not call this number back, do not click on any links, and never share your PIN or Mobile Money code.</string>
+    <string name="conseil_fiable">Nothing suspicious detected. Still stay cautious if asked for money or a code.</string>
+    <string name="note_modele">Model trained on English SMS dataset (SMS Spam Collection, UCI).</string>
+
+    <string name="texte_exemple_arnaque">WINNER!! As a valued network customer you have been selected to receive a 900 prize reward! To claim call 09061701461. Claim code KL341.</string>
+    <string name="texte_exemple_normal">Hey, are we still meeting at the library at 5pm? Let me know if you’re running late.</string>
+
+    <!-- Menu -->
+    <string name="menu_historique">History</string>
+    <string name="menu_modele">About Model</string>
+
+    <!-- History -->
+    <string name="titre_historique">History</string>
+    <string name="vider">Clear all</string>
+    <string name="historique_vide_titre">No analysis yet</string>
+    <string name="historique_vide_message">Messages you analyze will appear here.</string>
+    <string name="pourcentage_format">%d %%</string>
+
+    <!-- Model -->
+    <string name="titre_modele">About Model</string>
+    <string name="section_performances">Test Set Performance</string>
+    <string name="section_donnees">Training Data</string>
+    <string name="metrique_exactitude">Accuracy</string>
+    <string name="metrique_precision">Spam Precision</string>
+    <string name="metrique_rappel">Spam Recall</string>
+    <string name="metrique_f1">F1 Score</string>
+    <string name="aide_exactitude">Correctly classified messages</string>
+    <string name="aide_precision">Justified alerts</string>
+    <string name="aide_rappel">Detected scams</string>
+    <string name="aide_f1">Balance between both</string>
+    <string name="nb_entrainement_format">%d training messages</string>
+    <string name="nb_test_format">%d test messages</string>
+    <string name="date_format">Trained on %s</string>
+    <string name="source_dataset">Source: SMS Spam Collection, Almeida &amp; Hidalgo (2011), UCI Machine Learning Repository, CC BY 4.0 license.</string>
 </resources>
